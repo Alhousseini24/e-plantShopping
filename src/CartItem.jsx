@@ -37,6 +37,10 @@ const CartItem = ({ onContinueShopping }) => {
     }
   };
 
+  const handleCheckoutShopping = (e) => {
+    alert('Coming Soon');
+  };
+
   const handleRemove = (item) => {
     dispatch(removeItem(item.name));
   };
@@ -44,7 +48,7 @@ const CartItem = ({ onContinueShopping }) => {
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
     const unitPrice = parseFloat(item.cost.substring(1));
-    return (unitPrice * item.quantity).toFixed(2);
+    return unitPrice * item.quantity;
   };
 
   return (
@@ -117,7 +121,7 @@ const CartItem = ({ onContinueShopping }) => {
 
         <br />
 
-        <button className="get-started-button1">
+        <button className="get-started-button1" onClick={handleCheckoutShopping}>
           Checkout
         </button>
       </div>
